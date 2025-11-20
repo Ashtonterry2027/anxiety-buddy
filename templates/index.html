@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anxiety Buddy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="chat-header">
+            <div class="logo-area">
+                <div class="logo-icon">🌿</div>
+                <h1>Anxiety Buddy</h1>
+            </div>
+            <p class="subtitle">Here to listen, anytime.</p>
+
+            <div class="mood-tracker">
+                <p class="mood-label">How are you feeling?</p>
+                <div class="mood-options">
+                    <button class="mood-btn" data-mood="happy" title="Happy">😊</button>
+                    <button class="mood-btn" data-mood="neutral" title="Neutral">😐</button>
+                    <button class="mood-btn" data-mood="sad" title="Sad">😔</button>
+                    <button class="mood-btn" data-mood="anxious" title="Anxious">😰</button>
+                    <button class="mood-btn" data-mood="angry" title="Angry">😠</button>
+                </div>
+            </div>
+
+            <div class="tools-area">
+                <button id="breathe-btn" class="tool-btn">🌬️ Breathe</button>
+                <button id="journal-btn" class="tool-btn">📔 Journal</button>
+            </div>
+        </header>
+
+        <main class="chat-window" id="chat-window">
+            <div class="message bot-message">
+                <div class="avatar">🤖</div>
+                <div class="bubble">Hi, I'm AnxietyBuddy! How can I help you today?</div>
+            </div>
+        </main>
+    <section class="journal-history">
+        <h2>🗒️ Journal History</h2>
+        <ul id="journal-list"></ul>
+    </section>
+
+        <footer class="chat-input-area">
+            <form id="chat-form">
+                <input type="text" id="user-input" placeholder="Type how you feel..." autocomplete="off">
+                <button type="submit" id="send-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
+            </form>
+        </footer>
+
+        <!-- Breathing Modal -->
+        <div id="breathing-modal" class="modal hidden">
+            <div class="modal-content breathing-content">
+                <button class="close-modal">&times;</button>
+                <h2>Box Breathing</h2>
+                <div class="breathing-circle-container">
+                    <div class="breathing-circle"></div>
+                    <p id="breathing-text">Inhale</p>
+                </div>
+                <p class="instruction">Follow the circle. Relax.</p>
+            </div>
+        </div>
+
+        <!-- Journal Modal -->
+        <div id="journal-modal" class="modal hidden">
+            <div class="modal-content journal-content">
+                <button class="close-modal">&times;</button>
+                <h2>Daily Journal</h2>
+                <textarea id="journal-entry"
+                    placeholder="Write down your thoughts, worries, or gratitude..."></textarea>
+                <button id="save-journal-btn" class="primary-btn">Save & Reflect</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>

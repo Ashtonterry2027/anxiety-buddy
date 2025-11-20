@@ -1,0 +1,34 @@
+{
+	"version": "0.2.0",
+	"configurations": [
+		{
+			"type": "debugpy",
+			"request": "launch",
+			"name": "Launch Program",
+			"program": "${workspaceFolder}/${input:pythonFile}",
+			"console": "integratedTerminal"
+		}
+	],
+	"inputs": [
+		{
+			"type": "pickString",
+			"id": "pythonFile",
+			"description": "Select the Python file to debug",
+			"options": [
+				"Sweet! 🎉 Being ahead of schedule gives .py"
+			]
+		}
+	],
+	"folders": [
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"maven.view": "hierarchical"
+	},
+	"launch": {
+		"version": "0.2.0",
+		"configurations": []
+	}
+}
